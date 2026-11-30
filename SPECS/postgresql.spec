@@ -62,7 +62,7 @@
 Summary: PostgreSQL client programs
 Name: postgresql
 %global majorversion 18
-Version: %{majorversion}.6
+Version: %{majorversion}.7
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -75,11 +75,11 @@ Url: http://www.postgresql.org/
 # that this be kept up with the latest minor release of the previous series;
 # but update when bugs affecting pg_dump output are fixed.
 %global prevmajorversion 16
-%global prevversion %{prevmajorversion}.15
+%global prevversion %{prevmajorversion}.16
 %global prev_prefix %{_libdir}/pgsql/postgresql-%{prevmajorversion}
 %global precise_version %{?epoch:%epoch:}%version-%release
 
-%global setup_version 8.9
+%global setup_version 8.12
 
 %global service_name postgresql.service
 
@@ -452,6 +452,7 @@ EOF
 cat > postgresql.tmpfiles.conf <<EOF
 d /run/postgresql 0755 postgres postgres -
 d /var/lib/pgsql 0700 postgres postgres -
+f /var/lib/pgsql/.bash_profile 0644 postgres postgres - "[ -f /etc/profile ] && source /etc/profile\nPGDATA=/var/lib/pgsql/data\nexport PGDATA"
 EOF
 
 
@@ -1234,19 +1235,20 @@ make -C postgresql-setup-%{setup_version} check
 
 
 %changelog
-* Thu Sep 03 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 18.6-1
-- Update to 18.6
+* Mon Nov 23 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 18.7-1
+- CVE-2026-18447 postgresql: postgresql: Arbitrary code execution via type confusion in SQL-language functions
 
-* Wed May 28 2026 Filip Janus <fjanus@redhat.com> - 18.4-1
+* Wed Aug  6 2026 Filip Janus <fjanus@redhat.com> - 18.4-3
 - Update to 18.4
-- Fix CVE-2026-6478
 
-* Thu Feb 26 2026 Lukas Javorsky <ljavorsk@redhat.com> - 18.3-2
-- Enable pltcl subpackage
-
-* Thu Feb 26 2026 Lukas Javorsky <ljavorsk@redhat.com> - 18.3-1
+* Thu Mar 05 2026 Filip Janus <fjanus@redhat.com> - 18.3-1
 - Update to 18.3
-- Fixes: CVE-2026-2004 CVE-2026-2005 CVE-2026-2006 CVE-2026-2007
+- Enable pltcl
+- bash-profile fix for imagemode
+- Fix CVE-2026-2004: PostgreSQL intarray missing validation of type of input to selectivity estimator executes arbitrary code
+- Fix CVE-2026-2005: PostgreSQL pgcrypto heap buffer overflow executes arbitrary code
+- Fix CVE-2026-2006: PostgreSQL missing validation of multibyte character length executes arbitrary code
+- Fix CVE-2026-2007: PostgreSQL libpq read out-of-bound buffer error
 
 * Tue Nov 18 2025 Filip Janus <fjanus@redhat.com> - 18.1-1
 - Update to 18.1
