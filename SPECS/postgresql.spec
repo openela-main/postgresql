@@ -62,7 +62,7 @@
 Summary: PostgreSQL client programs
 Name: postgresql
 %global majorversion 16
-Version: %{majorversion}.15
+Version: %{majorversion}.16
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -75,7 +75,7 @@ Url: http://www.postgresql.org/
 # that this be kept up with the latest minor release of the previous series;
 # but update when bugs affecting pg_dump output are fixed.
 %global prevmajorversion 15
-%global prevversion %{prevmajorversion}.19
+%global prevversion %{prevmajorversion}.20
 %global prev_prefix %{_libdir}/pgsql/postgresql-%{prevmajorversion}
 %global precise_version %{?epoch:%epoch:}%version-%release
 
@@ -1216,6 +1216,17 @@ make -C postgresql-setup-%{setup_version} check
 
 
 %changelog
+* Wed Nov 18 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 16.16-1
+- Update to 16.16
+- Update upgrade server to 15.20
+- Resolves: RHEL-309096 RHEL-309141 RHEL-309085 RHEL-308979 RHEL-308958
+- Resolves: RHEL-308909 RHEL-308878 RHEL-308830 RHEL-308782 RHEL-308771
+- Resolves: RHEL-308685 RHEL-308603 RHEL-308566 RHEL-308543 RHEL-308496
+- Resolves: RHEL-308451 RHEL-308417 RHEL-308386 RHEL-308316 RHEL-308274
+- Resolves: RHEL-308248 RHEL-308203 RHEL-308126 RHEL-308085 RHEL-308051
+- Resolves: RHEL-307974 RHEL-307934 RHEL-307900 RHEL-307869 RHEL-307795
+- Resolves: RHEL-307743
+
 * Wed Sep 10 2026 Filip Janus <fjanus@redhat.com> - 16.15-1
 - Update to 16.15
 - Fix CVE-2026-6464
