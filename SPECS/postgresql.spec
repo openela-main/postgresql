@@ -62,7 +62,7 @@
 Summary: PostgreSQL client programs
 Name: postgresql
 %global majorversion 15
-Version: %{majorversion}.19
+Version: %{majorversion}.20
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -79,7 +79,7 @@ Url: http://www.postgresql.org/
 %global prev_prefix %{_libdir}/pgsql/postgresql-%{prevmajorversion}
 %global precise_version %{?epoch:%epoch:}%version-%release
 
-%global setup_version 8.8
+%global setup_version 8.12
 
 %global service_name postgresql.service
 
@@ -1243,6 +1243,9 @@ make -C postgresql-setup-%{setup_version} check
 
 
 %changelog
+* Mon Nov 23 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 15.20-1
+- CVE-2026-6467 postgresql: postgresql: Privilege escalation via uncontrolled search path in extension management
+
 * Wed Sep 02 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 15.19-1
 - Update to 15.19
 
