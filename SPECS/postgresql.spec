@@ -62,7 +62,7 @@
 Summary: PostgreSQL client programs
 Name: postgresql
 %global majorversion 15
-Version: %{majorversion}.18
+Version: %{majorversion}.20
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -86,7 +86,9 @@ Url: http://www.postgresql.org/
 Source0: https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.bz2
 # PDF can be downloaded from the upstream
 # Don't forget to rename the PDF file with the full version prefix (e.g. postgresql-15.10-US.pdf)
-Source1: postgresql-%{version}-US.pdf
+# The PDF manual is not updated with every minor release, pdf_version may lag behind %%{version}
+%global pdf_version %{majorversion}.19
+Source1: postgresql-%{pdf_version}-US.pdf
 Source3: https://ftp.postgresql.org/pub/source/v%{prevversion}/postgresql-%{prevversion}.tar.bz2
 Source4: Makefile.regress
 Source9: postgresql.tmpfiles.d
@@ -1226,6 +1228,44 @@ make -C postgresql-setup-%{setup_version} check
 
 
 %changelog
+* Wed Nov 18 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 15.20-1
+- Update to 15.20
+- Resolves: RHEL-309160 RHEL-309103 RHEL-309056 RHEL-308992 RHEL-308963
+  RHEL-308927 RHEL-308887 RHEL-308837 RHEL-308798 RHEL-308762 RHEL-308683
+  RHEL-308602 RHEL-308591 RHEL-308529 RHEL-308497 RHEL-308463 RHEL-308414
+  RHEL-308391 RHEL-308312 RHEL-308276 RHEL-308253 RHEL-308128 RHEL-308084
+  RHEL-308063 RHEL-307975 RHEL-307951 RHEL-307899 RHEL-307863 RHEL-307787
+  RHEL-307744
+- Resolves: RHEL-308927
+- Resolves: RHEL-308887
+- Resolves: RHEL-308837
+- Resolves: RHEL-308798
+- Resolves: RHEL-308762
+- Resolves: RHEL-308683
+- Resolves: RHEL-308602
+- Resolves: RHEL-308591
+- Resolves: RHEL-308529
+- Resolves: RHEL-308497
+- Resolves: RHEL-308463
+- Resolves: RHEL-308414
+- Resolves: RHEL-308391
+- Resolves: RHEL-308312
+- Resolves: RHEL-308276
+- Resolves: RHEL-308253
+- Resolves: RHEL-308128
+- Resolves: RHEL-308084
+- Resolves: RHEL-308063
+- Resolves: RHEL-307975
+- Resolves: RHEL-307951
+- Resolves: RHEL-307899
+- Resolves: RHEL-307863
+- Resolves: RHEL-307787
+- Resolves: RHEL-307744
+
+* Wed Sep 02 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 15.19-1
+- Update to 15.19
+- Resolves: RHEL-250764
+
 * Sat May 31 2026 Filip Janus <fjanus@redhat.com> - 15.18-1
 - Update to 15.18
 - Fix CVE-2026-6478
