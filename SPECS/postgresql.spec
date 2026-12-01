@@ -62,7 +62,7 @@
 Summary: PostgreSQL client programs
 Name: postgresql
 %global majorversion 16
-Version: %{majorversion}.15
+Version: %{majorversion}.16
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -75,11 +75,11 @@ Url: http://www.postgresql.org/
 # that this be kept up with the latest minor release of the previous series;
 # but update when bugs affecting pg_dump output are fixed.
 %global prevmajorversion 15
-%global prevversion %{prevmajorversion}.17
+%global prevversion %{prevmajorversion}.20
 %global prev_prefix %{_libdir}/pgsql/postgresql-%{prevmajorversion}
 %global precise_version %{?epoch:%epoch:}%version-%release
 
-%global setup_version 8.9
+%global setup_version 8.12
 
 %global service_name postgresql.service
 
@@ -1234,6 +1234,40 @@ make -C postgresql-setup-%{setup_version} check
 
 
 %changelog
+* Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 16.16-1
+- Update to 16.16
+- Resolves: RHEL-309159
+- Resolves: RHEL-309118
+- Resolves: RHEL-309075
+- Resolves: RHEL-309014
+- Resolves: RHEL-308977
+- Resolves: RHEL-308931
+- Resolves: RHEL-308883
+- Resolves: RHEL-308840
+- Resolves: RHEL-308809
+- Resolves: RHEL-308756
+- Resolves: RHEL-308700
+- Resolves: RHEL-308632
+- Resolves: RHEL-308585
+- Resolves: RHEL-308556
+- Resolves: RHEL-308516
+- Resolves: RHEL-308479
+- Resolves: RHEL-308424
+- Resolves: RHEL-308405
+- Resolves: RHEL-308335
+- Resolves: RHEL-308319
+- Resolves: RHEL-308292
+- Resolves: RHEL-308231
+- Resolves: RHEL-308147
+- Resolves: RHEL-308102
+- Resolves: RHEL-308052
+- Resolves: RHEL-307998
+- Resolves: RHEL-307965
+- Resolves: RHEL-307925
+- Resolves: RHEL-307888
+- Resolves: RHEL-307811
+- Resolves: RHEL-307770
+
 * Thu Sep 03 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 16.15-1
 - Update to 16.15
 
