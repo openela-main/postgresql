@@ -60,7 +60,7 @@ Summary: PostgreSQL client programs
 Name: postgresql
 %global majorversion 12
 Version: %{majorversion}.22
-Release: 12%{?dist}
+Release: 13%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
 # recognizes it as an independent license, so we do as well.
@@ -134,6 +134,87 @@ Patch33: postgresql-CVE-2026-6464.patch
 Patch34: postgresql-CVE-2026-6471.patch
 Patch35: backport-of-the-patch-to-fix-CVE-2025-8714.patch
 Patch36: postgresql-CVE-2026-18408.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f233bee1edb790737c6bf4ed073b98c1a821426c
+Patch37: postgresql-CVE-2026-120153.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=ded6c00d3e26fff99fe747911bda2a0d4f28d163
+Patch38: postgresql-CVE-2026-18447.patch
+# https://github.com/postgres/postgres/commit/c4a0b7919b3b81abb59f365d6a4dcff1feaa4c52
+Patch39: postgresql-CVE-2026-120151.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f4ca5327ad2a51bdfba50e72892867f0c1dd86f7
+Patch40: postgresql-CVE-2026-120150.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=9bb8b360f47ffc374a23787d1c96258fa4ab4830
+Patch41: postgresql-CVE-2026-120141.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=d2ea7772e46b164817c8c5ede6816f35fc2ba8c1
+Patch42: postgresql-CVE-2026-120145.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=887f6fee58f46c93bec66d0f449a579e314552ae
+Patch43: postgresql-CVE-2026-120147.patch
+# https://github.com/postgres/postgres/commit/84a4e2c18f20e1562dca42c00802b85bb1d57eb9
+Patch44: postgresql-CVE-2026-120143.patch
+# https://github.com/postgres/postgres/commit/9fe1c78135f44c3c16c18d4aee305ec83fbc0c56
+Patch45: postgresql-CVE-2026-120139.patch
+# https://github.com/postgres/postgres/commit/0eba29495584b72ce9d3ee8b754b48d964b7222c
+Patch46: postgresql-CVE-2026-116331.patch
+# https://github.com/postgres/postgres/commit/9d2cda9f3fc8f474334d5d741129ccf223e74ed3
+Patch47: postgresql-CVE-2026-116330.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=bd76c497e9624a774c9e30d610dff246ee46901b
+Patch48: postgresql-CVE-2026-116320.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=b2b0f9507ab4f5da6eb0ef254620444819d8fdad
+Patch49: postgresql-CVE-2026-116323.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=530a034aa2cfa2785a4301398fc3fb50526b794b
+Patch50: postgresql-CVE-2026-116317.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commitdiff;h=179c2c37e06eb3999f2b57bb8e00ef6d82bedc2c
+Patch51: postgresql-CVE-2026-116314.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=d681b9f6a53b7b34798aeb069e038456a90c9ebe
+Patch52: postgresql-CVE-2026-116315.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=44ebef3b5ddda43bf7e706c8d071b9ee50c11737
+Patch53: postgresql-CVE-2026-116316.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=556614e0428afda5da5dc33c75fc275b9c401d8a
+Patch54: postgresql-CVE-2026-116319.patch
+# https://github.com/postgres/postgres/commit/c148f9509ed5583cb17687d50859c80a462d8932
+Patch55: postgresql-CVE-2026-116307.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=e8f2492727f2e4e668d6887d2af6c88870ae8067
+Patch56: postgresql-CVE-2026-116306.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=c032c0fbdc0cd9254d04ea83cbd8b07aa485ed95
+Patch57: postgresql-CVE-2026-116309.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=69b973c656bbe6742cd8177310f1ba4dae5d9501
+Patch58: postgresql-CVE-2026-116332.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=7923562448197e5a2f9cacf65d64a044d112947c
+Patch59: postgresql-CVE-2026-116304.patch
+# https://github.com/postgres/postgres/commit/122d1f8be0b16a8c0c7959be37b94c75c1d924ee
+Patch60: postgresql-CVE-2026-116336.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=73c65779702a6fb836c3b01e9f396c1dc5936ecd
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=b049106516df15009a0e6348385f8833e0a2bf58
+Patch61: postgresql-CVE-2026-6467.patch
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=68abacacac0c61c727a24622cec73a1b52ff53ac
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=8ab0f897d41a9c6024497b088a1bafc5c94c50f1
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=a389439963d8f75a28f6f84ac7afa9db81b6094d
+Patch62: postgresql-CVE-2026-116326.patch
+# https://github.com/postgres/postgres/commit/7282f7dfe14457396aaf0ff65e08e56672c249d9
+Patch63: postgresql-CVE-2026-116335.patch
+# CVE-2026-6460, backport of upstream commits:
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=6be4e665dffdf344bc5acb41f89009eccc0d09e9
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=6c24b35e78c5e5507f7467e4bf997d8b0c9b8465
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=e0765b6d5b87b805962944ed547b42f5073b953b
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=9d0efd64bff02bbf8d12959045e6cd1d55108fbf
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=0a10508be03d6527aaa094155b5e9df7e56d0786
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=b1ff3ce04676707c8513d1237988b03c597747b3
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=6b093b4610b23f4e9b6cc70f1c2f231f3c5a63d5
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=8513bfaa286b0b168d24171ca2cd1a5121439791
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f3cef207b9d1293a964610108964eb99c322ba68
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=1762f2e7cdbfa9ea9bd51e16678f9ee0e331620d
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f32e9d5b49cd7baffc0b8be1dc924110d034411f
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=ea00db41ce6b690d5ca8c220094b4a77fb4864b4
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=17a225d95a3e6e31ed561b7b895fb81a43619187
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=f5782736cd26091ccb125f0d1a830c20e84e1c51
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=97e0a9c4e6924e916f2036da07207af39b98b53d
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=7209daf6166e44ed97f56a3c8d9b84c90831facf
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=1d74a4aaf73bddde0785a1e14df55c5a8b00f558
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=cb85ce77f19f6cebd3669e08cdf1654a3613bc80
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=37218773e20476fc2bce92074bc54055c0eefed3
+# plus cross-table lock fixes needed by its tests:
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=25cab4473525cd3705fc8ee524b85721db967b65
+# https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=e902f818191fb7adce9d3d14150f56e528662fa9
+Patch64: postgresql-CVE-2026-6460.patch
 
 
 BuildRequires: gcc
@@ -426,6 +507,34 @@ benchmarks.
 %patch34 -p1
 %patch35 -p1
 %patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
+%patch44 -p1
+%patch45 -p1
+%patch46 -p1
+%patch47 -p1
+%patch48 -p1
+%patch49 -p1
+%patch50 -p1
+%patch51 -p1
+%patch52 -p1
+%patch53 -p1
+%patch54 -p1
+%patch55 -p1
+%patch56 -p1
+%patch57 -p1
+%patch58 -p1
+%patch59 -p1
+%patch60 -p1
+%patch61 -p1
+%patch62 -p1
+%patch63 -p1
+%patch64 -p1
 
 # We used to run autoconf here, but there's no longer any real need to,
 # since Postgres ships with a reasonably modern configure script.
@@ -1281,6 +1390,36 @@ make -C postgresql-setup-%{setup_version} check
 
 
 %changelog
+* Tue Nov 24 2026 Filip Janus <fjanus@redhat.com> - 12.22-13
+- Fix CVE-2026-116304
+- Fix CVE-2026-116306
+- Fix CVE-2026-116307
+- Fix CVE-2026-116309
+- Fix CVE-2026-116314
+- Fix CVE-2026-116315
+- Fix CVE-2026-116316
+- Fix CVE-2026-116317
+- Fix CVE-2026-116319
+- Fix CVE-2026-116320
+- Fix CVE-2026-116323
+- Fix CVE-2026-116326
+- Fix CVE-2026-116330
+- Fix CVE-2026-116331
+- Fix CVE-2026-116332
+- Fix CVE-2026-116335
+- Fix CVE-2026-116336
+- Fix CVE-2026-120139
+- Fix CVE-2026-120141
+- Fix CVE-2026-120143
+- Fix CVE-2026-120145
+- Fix CVE-2026-120147
+- Fix CVE-2026-120150
+- Fix CVE-2026-120151
+- Fix CVE-2026-120153
+- Fix CVE-2026-18447
+- Fix CVE-2026-6460
+- Fix CVE-2026-6467
+
 * Wed Sep 17 2026 Filip Janus <fjanus@redhat.com> - 12.22-12
 - add postgresql-CVE-2026-18408.patch
 
